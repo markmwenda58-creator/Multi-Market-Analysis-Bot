@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hospital Operations</title>
+  <link rel="stylesheet" href="/hospital.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><strong>Hospital Operations</strong><small>Patient, workforce and resources</small></div>
+    <nav><a href="/">Finance</a><a href="/tracker.html">Sleep</a><a href="/hospital-bot.html">Website Bot</a></nav>
+  </header>
+  <main>
+    <section id="kpis" class="kpis"></section>
+    <nav id="tabs" class="tabs">
+      <button class="active" data-type="patients">Patients</button>
+      <button data-type="employees">Employees</button>
+      <button data-type="shifts">Shifts</button>
+      <button data-type="supplies">Supplies</button>
+      <button data-type="food">Food</button>
+      <button data-type="vehicles">Vehicles</button>
+    </nav>
+    <section class="panel">
+      <div class="panel-head">
+        <h1 id="title">Patients</h1>
+        <button id="add">+ Add record</button>
+      </div>
+      <div class="table-wrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    </section>
+  </main>
+  <dialog id="dialog">
+    <form id="form">
+      <div class="dialog-head"><h2 id="form-title">Add record</h2><button type="button" id="close" class="icon">×</button></div>
+      <div id="fields" class="fields"></div>
+      <button type="submit">Save record</button>
+    </form>
+  </dialog>
+  <script type="module" src="/hospital.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local, CSV-based gold market research and paper-trading tool.">
+  <title>Gold Desk · Research &amp; Paper Trading</title>
+  <link rel="stylesheet" href="/gold.css">
+  <script type="module" src="/gold.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/gold.html"><span class="brand-mark">Au</span><span>Gold Desk<small>Market research lab</small></span></a>
+      <div class="mode-badge"><span></span> PAPER MODE ONLY</div>
+    </header>
+
+    <section class="intro">
+      <div>
+        <p class="eyebrow">XAU / USD · RESEARCH WORKSPACE</p>
+        <h1>Read the market.<br><em>Test your rules.</em></h1>
+        <p class="lede">Explore imported price history, review a simple technical signal, and test hypothetical trades without connecting to a broker.</p>
+      </div>
+      <aside class="notice">
+        <strong>No 99% accuracy claim</strong>
+        <p>Markets are uncertain. This tool is educational: its signals and backtests are not predictions, financial advice, or a promise of results.</p>
+      </aside>
+    </section>
+
+    <section class="panel import-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">01 / PRICE HISTORY</p><h2>Bring your own data</h2></div>
+        <span class="tag">Stays in this browser</span>
+      </div>
+      <div class="import-row">
+        <label class="file-picker" for="csv-file"><span class="upload-icon">↑</span><span><strong>Choose an OHLCV CSV</strong><small>Required columns: Date, Open, High, Low, Close · Volume optional</small></span></label>
+        <input id="csv-file" type="file" accept=".csv,text/csv">
+        <div id="file-name" class="file-name">No file loaded</div>
+      </div>
+      <div id="data-error" class="alert error hidden" role="alert"></div>
+      <p class="hint">Use timestamps with a timezone (for example, ISO 8601) when available. Event blackout assumes timestamps mark the start of each candle. Imported data is not live or independently verified.</p>
+    </section>
+
+    <section id="workspace" class="hidden">
+      <div class="stats-grid">
+        <article class="stat-card"><span>Latest close</span><strong id="stat-close">—</strong><small id="stat-time">—</small></article>
+        <article class="stat-card"><span>50-bar trend</span><strong id="stat-trend">—</strong><small>Close vs. SMA 50</small></article>
+        <article class="stat-card"><span>RSI (14)</span><strong id="stat-rsi">—</strong><small>Momentum indicator, not a forecast</small></article>
+        <article class="stat-card signal-card"><span>Rule-based signal</span><strong id="stat-signal">—</strong><small id="signal-detail">Requires at least 50 candles</small></article>
+      </div>
+
+      <section class="panel entry-panel" aria-live="polite">
+        <div class="panel-heading">
+          <div><p class="eyebrow">MULTI-INDICATOR CONFLUENCE</p><h2>Potential entry &amp; risk levels</h2></div>
+          <span id="entry-badge" class="tag">Waiting for data</span>
+        </div>
+        <p id="entry-reason" class="body-copy">Import at least 51 candles to evaluate a setup.</p>
+        <div class="entry-levels">
+          <div class="result"><span>Hypothetical entry</span><strong id="entry-price">—</strong></div>
+          <div class="result"><span>ATR / swing stop</span><strong id="stop-price">—</strong></div>
+          <div class="result"><span>2R target</span><strong id="target-price">—</strong></div>
+          <div class="result"><span>Confluence</span><strong id="entry-score">—</strong></div>
+        </div>
+        <ul id="entry-checks" class="entry-checks"></ul>
+        <p class="hint">Levels are illustrative calculations from your imported candles, not trade instructions. Stops do not guarantee execution at the displayed price; gaps and slippage can increase losses.</p>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel chart-panel">
+          <div class="panel-heading"><div><p class="eyebrow">PRICE &amp; TREND</p><h2>Imported close prices</h2></div><div class="legend"><span><i class="gold-dot"></i>Close</span><span><i class="blue-dot"></i>SMA 20</span><span><i class="purple-dot"></i>SMA 50</span></div></div>
+          <div class="chart-wrap"><canvas id="price-chart" aria-label="Imported gold closing prices with 20 and 50 candle moving averages"></canvas><div id="chart-empty" class="chart-empty hidden">Import at least 2 valid candles to display a chart.</div></div>
+          <div class="chart-foot"><span id="bar-count">0 candles</span><span id="range-label">No date range</span></div>
+        </section>
+
+        <section class="panel signal-panel">
+          <p class="eyebrow">BASE RULE · SMA 20 / SMA 50 + RSI 14</p>
+          <h2>How the signal is formed</h2>
+          <p class="body-copy">Bullish when the close and SMA 20 are above SMA 50 and RSI is below 70. Bearish when both are below SMA 50 and RSI is above 30. Otherwise the signal is neutral.</p>
+          <p class="body-copy">Entry confluence separately checks trend, MACD, RSI, Bollinger midline, and latest price action. At least 4 of 5 must agree. Stops use the wider of 1.5 ATR or the recent 10-candle swing; the displayed target is 2R.</p>
+          <div class="alert caution"><strong>Simple heuristic, not a validated strategy.</strong> It ignores spread, slippage, liquidity, leverage, and many market conditions unless you enter a per-side cost below.</div>
+          <div class="divider"></div>
+          <div class="event-summary">
+            <div><p class="eyebrow">USD NEWS WATCH</p><h3 id="news-status">No events entered</h3></div>
+            <span class="tag">Manual · not live</span>
+          </div>
+          <p class="hint">Only events you add below appear here. They are not fetched or verified. High-impact events suppress new entries on the event date for daily candles, or within the configured default 60-minute-before / 30-minute-after window for intraday candles.</p>
+        </section>
+      </div>
+
+      <div class="content-grid lower-grid">
+        <section class="panel backtest-panel">
+          <div class="panel-heading"><div><p class="eyebrow">02 / HYPOTHETICAL TEST</p><h2>Run a paper backtest</h2></div></div>
+          <p class="body-copy">Replays the rule on your imported candles. Signals use a candle close and hypothetical orders fill at the next candle open; any remaining position closes at the final close.</p>
+          <form id="backtest-form" class="settings-grid">
+            <label>Position size (troy oz)<input name="units" type="number" min="0.01" max="100000" step="0.01" value="1" required></label>
+            <label>Estimated cost per oz, each side ($)<input name="costPerSide" type="number" min="0" max="10000" step="0.01" value="0" required></label>
+            <button class="button" type="submit">Run backtest</button>
+          </form>
+          <div id="backtest-error" class="alert error hidden" role="alert"></div>
+          <div id="backtest-results" class="results hidden" aria-live="polite"></div>
+          <p class="hint">Historical simulation is not evidence of future performance. Results may differ substantially from executable prices.</p>
+        </section>
+
+        <section class="panel news-panel">
+          <div class="panel-heading"><div><p class="eyebrow">03 / EVENT CONTEXT</p><h2>USD news watch</h2></div></div>
+          <p class="body-copy">Add high-impact USD releases or headlines from a source you trust. Entries are stored only for this page session; they are not automatically retrieved. The backtest pauses new entries near manually entered high-impact events.</p>
+          <form id="news-form" class="news-form">
+            <label>Event or headline<input name="title" type="text" maxlength="160" placeholder="e.g. US CPI release" required></label>
+            <div class="news-fields">
+              <label>Impact<select name="impact"><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select></label>
+              <label>Date &amp; time<input name="time" type="datetime-local" required></label>
+            </div>
+            <label>Source or reference <span class="optional">(optional)</span><input name="source" type="text" maxlength="120" placeholder="Provider, URL, or note"></label>
+            <button class="button button-outline" type="submit">Add to watchlist</button>
+          </form>
+          <div id="news-list" class="news-list"><p class="empty-state">No events entered yet.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <footer><span>Gold Desk · Local prototype</span><span>No broker connection · No live trading · No live news feed</span></footer>
+  </main>
+</body>
+</html>

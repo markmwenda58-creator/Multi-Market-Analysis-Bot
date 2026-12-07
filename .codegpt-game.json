@@ -1,0 +1,14 @@
+{
+  "name": "school-billing",
+  "engine": "generic",
+  "launch": {
+    "cmd": "echo set launch.cmd in .codegpt-game.json"
+  },
+  "log": {
+    "stdout": true
+  },
+  "sourceRoots": [
+    "."
+  ],
+  "vars": {}
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>School Billing</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏫</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+
+<body>
+
+  <!-- LOGIN -->
+  <div id="login-screen">
+    <form class="login-card" id="login-form">
+      <div class="crest">🏫</div>
+      <h1>School Billing</h1>
+      <p class="sub">Sign in to the finance console</p>
+      <label for="u">Username</label>
+      <input id="u" name="username" autocomplete="username" required>
+      <label for="p">Password</label>
+      <input id="p" name="password" type="password" autocomplete="current-password" required>
+      <div id="login-error" class="login-error hidden"></div>
+      <button class="btn" type="submit">Sign in</button>
+      <p class="login-hint">First run creates <strong>admin / admin123</strong><br>— change it under Administration →
+        Users.</p>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <aside>
+      <div class="brand">
+        <div class="name" id="brand-name">School Billing</div>
+        <div class="motto" id="brand-motto"></div>
+      </div>
+      <nav id="nav"></nav>
+      <div class="side-foot">
+        <div id="whoami"></div>
+        <button class="btn ghost sm" id="logout">Sign out</button>
+      </div>
+    </aside>
+    <main id="view"></main>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>

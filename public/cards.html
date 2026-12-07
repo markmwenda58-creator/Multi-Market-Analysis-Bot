@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Royal Casino Blackjack 21 — Card Game</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠️</text></svg>">
+  <link rel="stylesheet" href="/cards.css">
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header class="table-header">
+    <div class="brand-title">
+      <span>♠️</span> ROYAL FELT BLACKJACK 21
+    </div>
+    <div class="header-links">
+      <a href="/tracker.html">🌙 Sleep Tracker</a>
+      <a href="/">🏫 Finance Console</a>
+    </div>
+  </header>
+
+  <!-- Table Container -->
+  <main class="casino-wrap">
+    <div class="poker-table">
+
+      <div class="table-logo">
+        <h2>BLACKJACK 21</h2>
+        <p>DEALER STANDS ON 17 · BLACKJACK PAYS 3:2</p>
+      </div>
+
+      <!-- Dealer's Hand Area -->
+      <div class="hand-area" id="dealer-area">
+        <div class="hand-label">
+          <span>Dealer</span>
+          <span class="score-badge" id="dealer-score">--</span>
+        </div>
+        <div class="cards-container" id="dealer-cards">
+          <!-- Cards rendered here -->
+        </div>
+      </div>
+
+      <!-- Result Banner Area -->
+      <div id="banner-area" class="banner-alert hidden">
+        <span id="banner-text"></span>
+      </div>
+
+      <!-- Player's Hand Area -->
+      <div class="hand-area" id="player-area">
+        <div class="cards-container" id="player-cards">
+          <!-- Cards rendered here -->
+        </div>
+        <div class="hand-label">
+          <span>Player Hand</span>
+          <span class="score-badge" id="player-score">--</span>
+        </div>
+      </div>
+
+      <!-- Interactive Controls Bar -->
+      <div class="controls-bar">
+
+        <!-- Chips and Current Bet Status -->
+        <div class="chip-status">
+          <div class="stat-item">
+            <span class="stat-label">Chips</span>
+            <span class="stat-val" id="stat-chips">$1,000</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Current Bet</span>
+            <span class="stat-val" id="stat-bet">$50</span>
+          </div>
+        </div>
+
+        <!-- Chip Denomination Pickers -->
+        <div class="chip-selector" id="chip-selector">
+          <div class="poker-chip chip-10" data-val="10">10</div>
+          <div class="poker-chip chip-25" data-val="25">25</div>
+          <div class="poker-chip chip-50 active" data-val="50">50</div>
+          <div class="poker-chip chip-100" data-val="100">100</div>
+          <div class="poker-chip chip-500" data-val="500">500</div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button id="btn-deal" class="game-btn btn-deal">DEAL ($50)</button>
+          <button id="btn-hit" class="game-btn btn-hit" disabled>HIT</button>
+          <button id="btn-stand" class="game-btn btn-stand" disabled>STAND</button>
+          <button id="btn-double" class="game-btn btn-double" disabled>DOUBLE</button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Round History Bar -->
+  <aside class="history-sidebar">
+    <div class="history-title">Recent Hands History</div>
+    <div class="history-list" id="history-list">
+      <span style="color:var(--text-muted); font-size:0.8rem;">Click DEAL to play your first hand.</span>
+    </div>
+  </aside>
+
+  <script type="module" src="/cards.js"></script>
+</body>
+
+</html>

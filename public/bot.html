@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Market Analysis Bot</title>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/bot.css">
+</head>
+<body>
+  <div id="bot-login" class="bot-login">
+    <form class="login-card" id="bot-login-form">
+      <h1>Authenticate</h1>
+      <p class="sub">Sign in to use the market analysis bot.</p>
+      <label for="bot-username">Username</label>
+      <input id="bot-username" name="username" autocomplete="username" required>
+      <label for="bot-password">Password</label>
+      <input id="bot-password" name="password" type="password" autocomplete="current-password" required>
+      <div id="bot-login-error" class="error hidden"></div>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </div>
+<main class="bot-shell">
+  <header class="bot-header">
+    <a class="back" href="/">← Dashboard</a>
+    <h1>Multi-Market Analysis Bot</h1>
+    <span class="badge" id="mode-badge">Scalp · M5 · 1:20 ladder</span>
+    <button id="bot-logout" class="danger hidden">Sign out</button>
+  </header>
+
+  <section class="trade-monitor" aria-label="Live trade exit monitor">
+    <div id="trade-exit-banner" class="trade-banner neutral" role="status" aria-live="assertive">
+      WAITING FOR A VALID SIGNAL — no bot-managed MT5 positions are open.
+    </div>
+    <div id="trade-monitor-error" class="error hidden" role="alert"></div>
+    <div id="active-trades" class="positions"></div>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <h2 id="analysis-title">Scalping market analysis</h2>
+      <p id="analysis-description" class="muted">M5 entries with M1, H1, H4, and D1 confluence.</p>
+      <p class="muted">Analysis combines multi-timeframe indicators with economic-calendar risk, DXY context, liquidity sweeps, market-structure shifts, fair-value gaps, order-block zones, and premium/discount location. ICT/SMC detections are candle-based approximations, not verified institutional order flow.</p>
+      <p id="market-feed-status" class="muted">Data source will appear after the scan.</p>
+      <div id="macro-context" class="confirm neutral">Calendar and DXY context will appear after analysis.</div>
+      <div id="smc-context" class="confirm neutral hidden"></div>
+      <div class="row">
+        <label class="check">Market
+          <select id="symbol">
+            <option value="XAUUSD">Gold / USD (MT5 XAUUSD)</option>
+            <option value="BTCUSD">Bitcoin / USD (Binance Spot BTCUSDT)</option>
+          </select>
+        </label>
+        <label class="check">Mode
+          <select id="mode">
+            <option value="scalp" selected>Scalp (M5 working tf)</option>
+            <option value="sniper">Sniper (M5 live confluence)</option>
+            <option value="m1-sniper">M1 Sniper (M1 displacement + POI retest)</option>
+            <option value="swing">Swing (1h working tf)</option>
+          </select>
+        </label>
+        <button id="analyze" class="primary">Analyze market now</button>
+        <label class="check"><input type="checkbox" id="auto-scan"> Auto-scan every 60 seconds (analysis only; no trades)</label>
+        <label class="check"><input type="checkbox" id="auto"> Auto-trade confirmed signals on MT5 demo (XAUUSD only)</label>
+      </div>
+      <div class="row">
+        <span id="scan-status" class="muted" role="status">Auto-scan is off. When enabled, it analyzes immediately and repeats every 60 seconds; scanning alone never places trades.</span>
+      </div>
+      <div class="row">
+        <span id="execution-status" class="muted">Automatic execution is off. Demo account only; XAUUSD only; 2% account-wide daily loss limit; maximum 2 bot positions.</span>
+      </div>
+      <div id="entry-alert" class="entry-alert hidden" role="status" aria-live="assertive"></div>
+      <label class="check news-confirmation"><input type="checkbox" id="news-confirmed"> I reviewed the calendar feed and checked for imminent high-impact USD events</label>
+      <div id="analyze-error" class="error hidden"></div>
+      <div id="mtf" class="mtf hidden"></div>
+      <div id="confirmations" class="positions hidden"></div>
+    </article>
+
+    <article class="card">
+      <h2>Current signal</h2>
+      <div id="signal" class="signal">—</div>
+      <div id="order" class="order hidden"></div>
+      <h3>Entry confirmation checklist</h3>
+      <div id="checks" class="positions">
+        <div class="confirm neutral"><span>Checklist status</span><small>Analyze the market to see mode-specific entry confirmations.</small></div>
+      </div>
+      <div id="ladder" class="positions"></div>
+      <div class="row"><span id="order-reason" class="muted"></span></div>
+    </article>
+
+    <article class="card signal-history-card">
+      <h2>Last 5 signals &amp; outcomes</h2>
+      <p class="muted">Win rate counts only closed, executed trades. Signals not sent to MT5 and open trades are excluded.</p>
+      <div id="signal-history-summary" class="signal-history-summary"></div>
+      <div id="signal-history-list" class="signal-history">
+        <p class="muted">Confirmed signals will appear here after analysis.</p>
+      </div>
+      <div id="signal-history-error" class="error hidden" role="alert"></div>
+    </article>
+
+    <article class="card chart-card">
+      <details class="proxy-chart-details" open>
+        <summary>Market chart and strategy overlays</summary>
+        <p class="muted">Gold candles and bid/ask quotes come from the exact XAUUSD symbol in your connected MT5 terminal through the local bridge. This page renders that feed as a browser chart; it cannot embed the native MT5 window. Bitcoin uses Binance Spot.</p>
+        <p id="proxy-chart-status" class="muted">Analyze a market to load candles and strategy overlays.</p>
+        <p id="live-price-readout" class="live-price-readout neutral">Live price movement will appear after analysis.</p>
+        <div class="chart-frame">
+          <canvas id="price-chart" role="img" aria-label="Bot analysis chart using the selected market-data feed"></canvas>
+        </div>
+      <div class="chart-legend" aria-label="Chart legend">
+        <span><i class="legend-swatch fvg-zone"></i>Fair-value gap</span>
+        <span><i class="legend-swatch ob-zone"></i>Order block</span>
+        <span><i class="legend-swatch discount-zone"></i>Discount range</span>
+        <span><i class="legend-swatch premium-zone"></i>Premium range</span>
+        <span><i class="legend-swatch sr-zone"></i>Support / resistance</span>
+        <span><i class="legend-swatch pivot-zone"></i>HH / HL / LH / LL pivots</span>
+        <span><i class="legend-swatch structure-zone"></i>BOS / CHOCH / sweep</span>
+        <span><i class="legend-swatch fib-zone"></i>Fibonacci / golden zone</span>
+        <span><i class="legend-swatch entry-zone"></i>Entry</span>
+        <span><i class="legend-swatch stop-zone"></i>Stop loss</span>
+        <span><i class="legend-swatch target-zone"></i>Take profit</span>
+      </div>
+      </details>
+      <div id="chart-strategy" class="muted">Signal strategy details will appear after analysis.</div>
+    </article>
+
+    <article class="card">
+      <h2>Account</h2>
+      <div class="stats">
+        <div><span>Reference balance</span><strong id="stat-balance">—</strong></div>
+        <div><span>Realized P&L</span><strong id="stat-pnl">—</strong></div>
+        <div><span>Open trades</span><strong id="stat-open">—</strong></div>
+        <div><span>Win rate</span><strong id="stat-win">—</strong></div>
+      </div>
+      <div class="row settings">
+        <label>Account size (USD) <input type="number" id="account-size" min="1" step="100" value="10000"></label>
+        <label>Requested risk per setup (%) <input type="number" id="risk" min="0.5" max="10" step="0.1" value="10"></label>
+        <label>Min confidence <input type="number" id="conf" min="1" max="100" value="60"></label>
+        <label>Net profit lock (R) <input type="number" id="profit-lock-r" min="0.5" max="10" step="0.1" value="2"></label>
+        <button id="save-settings">Save</button>
+      </div>
+      <section id="sizing-suggestion" class="sizing-suggestion hidden" aria-live="polite">
+        <h3>Risk-based size suggestion</h3>
+        <div class="stats">
+          <div><span>Suggested entries</span><strong id="sizing-count">—</strong></div>
+          <div><span>Risk budget</span><strong id="sizing-budget">—</strong></div>
+          <div><span>Total size</span><strong id="sizing-total">—</strong></div>
+          <div><span>Estimated loss at stop</span><strong id="sizing-loss">—</strong></div>
+        </div>
+        <ol id="sizing-entry-list" class="sizing-entry-list"></ol>
+        <p id="sizing-detail" class="muted sizing-detail"></p>
+      </section>
+    </article>
+
+  </section>
+
+  <p class="muted disclaimer">M1 Sniper requires a completed M1 displacement close, a recent aligned M1 FVG/order-block retest, higher-timeframe bias, and a directional M5/M15/H1/H4 liquidity sweep. The MT5 monitor closes bot-owned demo positions at the configured net R profit lock or on a completed M1 structure/momentum exit; broker stop-loss and take-profit remain active as protection. Scalp and Sniper use M5; Swing uses H1. Gold analysis and automatic orders use the MT5 terminal's XAUUSD symbol; Bitcoin uses Binance Spot BTCUSDT and is not eligible for MT5 execution. Auto-trading is opt-in and demo-only. The selected 10% risk remains capped by a 2% daily loss budget and at most 2 bot positions; gaps, slippage, fees, and platform issues can still cause greater losses. Nothing here predicts future performance.</p>
+</main>
+<script type="module" src="/bot-app.js"></script>
+</body>
+</html>

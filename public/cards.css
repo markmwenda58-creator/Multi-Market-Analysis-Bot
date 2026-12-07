@@ -1,0 +1,462 @@
+:root {
+  --felt-green: #0d4b2e;
+  --felt-glow: #156942;
+  --wood-border: #2c1a0c;
+  --gold-accent: #d4af37;
+  --chip-red: #e53e3e;
+  --chip-blue: #3182ce;
+  --chip-green: #38a169;
+  --chip-black: #1a202c;
+  --text-main: #f7fafc;
+  --text-muted: #cbd5e0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  user-select: none;
+}
+
+body {
+  background: #091a13;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.table-header {
+  background: rgba(13, 20, 16, 0.95);
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid var(--gold-accent);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+  letter-spacing: 0.05em;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.header-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  border: 1px solid #2d3748;
+  transition: all 0.2s;
+}
+
+.header-links a:hover {
+  color: #fff;
+  border-color: var(--gold-accent);
+}
+
+/* Casino Felt Table */
+.casino-wrap {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem;
+}
+
+.poker-table {
+  width: 100%;
+  max-width: 1050px;
+  background: radial-gradient(circle at center, #136941 0%, #0d4b2e 70%, #072e1b 100%);
+  border: 16px solid #24160a;
+  border-radius: 120px;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.9), inset 0 0 30px rgba(0, 0, 0, 0.5);
+  padding: 2rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.table-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.table-logo h2 {
+  font-size: 2.2rem;
+  letter-spacing: 0.2em;
+  color: #fff;
+}
+
+.table-logo p {
+  font-size: 0.9rem;
+  letter-spacing: 0.4em;
+}
+
+/* Hand Areas */
+.hand-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 140px;
+  z-index: 2;
+}
+
+.hand-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 0.3rem 0.9rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.score-badge {
+  background: var(--gold-accent);
+  color: #000;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.cards-container {
+  display: flex;
+  gap: 0.6rem;
+  min-height: 125px;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Playing Card styling */
+.card-item {
+  width: 82px;
+  height: 120px;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.45rem;
+  font-weight: 700;
+  position: relative;
+  transition: transform 0.25s ease-out;
+  animation: dealCard 0.3s ease-out forwards;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+}
+
+.card-item.red {
+  color: #c53030;
+}
+
+.card-item.black {
+  color: #1a202c;
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.card-rank {
+  font-size: 1.15rem;
+}
+
+.card-suit {
+  font-size: 1rem;
+}
+
+.card-center {
+  font-size: 1.8rem;
+  align-self: center;
+}
+
+.card-bottom {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  transform: rotate(180deg);
+}
+
+/* Face-down Hidden Card */
+.card-item.card-back {
+  background: repeating-linear-gradient(45deg,
+      #9b2c2c,
+      #9b2c2c 10px,
+      #742a2a 10px,
+      #742a2a 20px);
+  border: 3px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-back-pattern {
+  width: 60px;
+  height: 98px;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+}
+
+@keyframes dealCard {
+  from {
+    transform: translateY(-40px) scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Result Overlay */
+.banner-alert {
+  background: rgba(0, 0, 0, 0.85);
+  border: 2px solid var(--gold-accent);
+  padding: 0.75rem 2rem;
+  border-radius: 30px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.5);
+  z-index: 10;
+  margin: 0 auto;
+}
+
+.banner-alert.win {
+  color: #48bb78;
+  border-color: #48bb78;
+  box-shadow: 0 0 25px rgba(72, 187, 120, 0.6);
+}
+
+.banner-alert.lose {
+  color: #f56565;
+  border-color: #f56565;
+  box-shadow: 0 0 25px rgba(245, 101, 101, 0.6);
+}
+
+.banner-alert.push {
+  color: #ecc94b;
+  border-color: #ecc94b;
+}
+
+/* Bottom Controls */
+.controls-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 0.9rem 1.5rem;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  z-index: 5;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.chip-status {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.stat-val {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--gold-accent);
+}
+
+/* Action Buttons */
+.action-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.game-btn {
+  background: linear-gradient(180deg, #3182ce 0%, #2b6cb0 100%);
+  color: #fff;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+  transition: all 0.15s;
+}
+
+.game-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.game-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.game-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.game-btn.btn-deal {
+  background: linear-gradient(180deg, #48bb78 0%, #2f855a 100%);
+}
+
+.game-btn.btn-hit {
+  background: linear-gradient(180deg, #3182ce 0%, #2b6cb0 100%);
+}
+
+.game-btn.btn-stand {
+  background: linear-gradient(180deg, #e53e3e 0%, #c53030 100%);
+}
+
+.game-btn.btn-double {
+  background: linear-gradient(180deg, #d69e2e 0%, #b7791f 100%);
+}
+
+/* Chip Selector */
+.chip-selector {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.poker-chip {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: #fff;
+  border: 3px dashed #fff;
+  cursor: pointer;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s;
+}
+
+.poker-chip:hover {
+  transform: scale(1.1);
+}
+
+.poker-chip.active {
+  transform: scale(1.15);
+  box-shadow: 0 0 15px var(--gold-accent);
+}
+
+.chip-10 {
+  background: #3182ce;
+}
+
+.chip-25 {
+  background: #38a169;
+}
+
+.chip-50 {
+  background: #e53e3e;
+}
+
+.chip-100 {
+  background: #1a202c;
+}
+
+.chip-500 {
+  background: #805ad5;
+}
+
+/* History Section */
+.history-sidebar {
+  max-width: 1050px;
+  margin: 1rem auto 2rem auto;
+  width: 100%;
+  background: rgba(13, 20, 16, 0.8);
+  border: 1px solid #2d3748;
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+}
+
+.history-title {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.history-list {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.hist-chip {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hist-win {
+  background: rgba(72, 187, 120, 0.2);
+  color: #48bb78;
+  border: 1px solid #48bb78;
+}
+
+.hist-lose {
+  background: rgba(245, 101, 101, 0.2);
+  color: #f56565;
+  border: 1px solid #f56565;
+}
+
+.hist-push {
+  background: rgba(236, 201, 75, 0.2);
+  color: #ecc94b;
+  border: 1px solid #ecc94b;
+}
+
+.hidden {
+  display: none !important;
+}

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SomnoTrack — Sleep Pattern & Daily Behavior Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+  <link rel="stylesheet" href="/tracker.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <a href="/tracker.html" class="brand">
+      <div class="brand-icon">🌙</div>
+      <div class="brand-text">
+        <h1>SomnoTrack</h1>
+        <span>Sleep Architecture & Habit Optimization</span>
+      </div>
+    </a>
+    <div class="top-actions">
+      <button id="btn-seed-demo" class="btn btn-secondary btn-sm" title="Generate 14 days of realistic sleep & habit data to preview charts & correlations">
+        ⚡ Demo Data
+      </button>
+      <button id="btn-log-behavior" class="btn btn-secondary">
+        ☀️ Log Day Behavior
+      </button>
+      <button id="btn-log-sleep" class="btn">
+        🌙 Log Night Sleep
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Wrapper -->
+  <main class="container">
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs-nav">
+      <button class="tab-btn active" data-tab="dashboard">
+        📊 Overview & Trends
+      </button>
+      <button class="tab-btn" data-tab="habits">
+        ✅ Daily Habits & Streaks
+      </button>
+      <button class="tab-btn" data-tab="correlations">
+        🔬 Correlational Insights
+      </button>
+      <button class="tab-btn" data-tab="history">
+        📅 Log History & Records
+      </button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW & TRENDS -->
+    <section id="tab-dashboard" class="tab-content">
+
+      <!-- High-level KPI Scorecards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Sleep Score</span>
+            <span class="kpi-icon">🎯</span>
+          </div>
+          <div class="kpi-value" id="kpi-sleep-score">--</div>
+          <div class="kpi-sub" id="kpi-sleep-score-sub">Based on duration & efficiency</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Duration</span>
+            <span class="kpi-icon">⏱️</span>
+          </div>
+          <div class="kpi-value" id="kpi-duration">--</div>
+          <div class="kpi-sub" id="kpi-duration-sub">Target: 7.5 – 8.5 hrs</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Sleep Efficiency</span>
+            <span class="kpi-icon">⚡</span>
+          </div>
+          <div class="kpi-value" id="kpi-efficiency">--</div>
+          <div class="kpi-sub" id="kpi-efficiency-sub">Time asleep vs time in bed</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-header">
+            <span class="kpi-title">Daily Behavior Score</span>
+            <span class="kpi-icon">🌱</span>
+          </div>
+          <div class="kpi-value" id="kpi-behavior-score">--</div>
+          <div class="kpi-sub" id="kpi-behavior-sub">Habits, light, caffeine, stress</div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard Visuals Grid -->
+      <div class="dashboard-grid">
+        
+        <!-- Left Column: Charts -->
+        <div class="grid-left">
+          
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">📈 Sleep Score & Daily Behavior Score Trend</span>
+              <span class="badge badge-good">14-Day Trajectory</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="chart-scores"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">⏱️ Sleep Duration & Latency (Time to fall asleep)</span>
+              <span class="badge badge-good">Hours vs Minutes</span>
+            </div>
+            <div class="card-body">
+              <div class="chart-container">
+                <canvas id="chart-duration"></canvas>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Today's Checklist & Quick Insights -->
+        <div class="grid-right">
+          
+          <!-- Today's Habit Checklist -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">✨ Today's Sleep Priming Habits</span>
+              <button class="btn btn-secondary btn-sm" id="btn-quick-new-habit">＋ Custom</button>
+            </div>
+            <div class="card-body">
+              <div id="today-habits-list" class="habit-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Highlight Insights Box -->
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">💡 Personalized Discoveries</span>
+            </div>
+            <div class="card-body">
+              <div id="dashboard-insights-list">
+                <div class="insight-box">
+                  Log at least 3-5 days to unlock personalized correlation discovery between daytime habits and sleep restoration.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- TAB 2: DAILY HABITS & STREAKS -->
+    <section id="tab-habits" class="tab-content hidden">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔥 Habit Consistency & Streaks</span>
+          <button class="btn btn-secondary btn-sm" id="btn-add-habit-modal">＋ Add New Habit</button>
+        </div>
+        <div class="card-body">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Habit</th>
+                  <th>Category</th>
+                  <th>Current Streak</th>
+                  <th>Longest Streak</th>
+                  <th>Total Done</th>
+                  <th>Today's Status</th>
+                </tr>
+              </thead>
+              <tbody id="streaks-table-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CORRELATIONAL INSIGHTS -->
+    <section id="tab-correlations" class="tab-content hidden">
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🔬 Statistical Correlations (Day Behavior ➔ Sleep Quality)</span>
+          <span class="badge badge-good">Pearson r Algorithm</span>
+        </div>
+        <div class="card-body">
+          <p style="color:var(--text-muted); margin-bottom: 1.25rem;">
+            This analysis evaluates how your daytime choices (caffeine timing, alcohol, evening blue light, exercise, outdoor sunlight, stress) directly predict your sleep latency, awakenings, and total restorative score.
+          </p>
+
+          <div id="correlations-insights-box" style="margin-bottom: 1.5rem;">
+            <!-- Insights list -->
+          </div>
+
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Behavior Factor</th>
+                  <th>Sleep Metric Impacted</th>
+                  <th>Correlation Coefficient (r)</th>
+                  <th>Direction</th>
+                  <th>Significance Confidence</th>
+                </tr>
+              </thead>
+              <tbody id="correlations-table-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: HISTORY & DETAILED LOGS -->
+    <section id="tab-history" class="tab-content hidden">
+      
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">🌙 Sleep Logs History</span>
+        </div>
+        <div class="card-body">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Bedtime</th>
+                  <th>Wake Time</th>
+                  <th>Duration</th>
+                  <th>Fall Asleep (Latency)</th>
+                  <th>Awakenings</th>
+                  <th>Quality</th>
+                  <th>Sleep Score</th>
+                  <th>Disruptions / Notes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-sleep-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title">☀️ Daily Behavior Logs History</span>
+        </div>
+        <div class="card-body">
+          <div class="data-table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Caffeine</th>
+                  <th>Last Caffeine</th>
+                  <th>Alcohol</th>
+                  <th>Screen <1h Bed</th>
+                  <th>Exercise</th>
+                  <th>Sunlight</th>
+                  <th>Stress</th>
+                  <th>Day Score</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="history-behavior-body">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL: LOG NIGHT SLEEP -->
+  <div id="modal-sleep" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">🌙 Log Night Sleep</h3>
+        <button class="modal-close" data-close="modal-sleep">&times;</button>
+      </div>
+      <form id="form-sleep">
+        <div class="modal-body">
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label for="sleep-date">Morning / Wake Date *</label>
+              <input type="date" id="sleep-date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-bedtime">Bedtime (Lights Out) *</label>
+              <input type="datetime-local" id="sleep-bedtime" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-wake">Wake Up Time *</label>
+              <input type="datetime-local" id="sleep-wake" required>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-latency">Time to fall asleep (min)</label>
+              <input type="number" id="sleep-latency" min="0" max="240" value="15">
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-awakenings">Awakenings during night</label>
+              <input type="number" id="sleep-awakenings" min="0" max="20" value="0">
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-quality">Subjective Sleep Quality (1-5)</label>
+              <select id="sleep-quality">
+                <option value="5">5 — Excellent, deeply restorative</option>
+                <option value="4" selected>4 — Good, felt well rested</option>
+                <option value="3">3 — Fair, average</option>
+                <option value="2">2 — Poor, restless</option>
+                <option value="1">1 — Terrible, exhausted</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-restedness">Morning Restedness (1-5)</label>
+              <select id="sleep-restedness">
+                <option value="5">5 — Fully energized & ready</option>
+                <option value="4" selected>4 — Refreshed</option>
+                <option value="3">3 — Neutral</option>
+                <option value="2">2 — Groggy / sluggish</option>
+                <option value="1">1 — Drained / sleepy</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-deep">Deep Sleep (optional min)</label>
+              <input type="number" id="sleep-deep" min="0" placeholder="e.g. 75">
+            </div>
+
+            <div class="form-group">
+              <label for="sleep-rem">REM Sleep (optional min)</label>
+              <input type="number" id="sleep-rem" min="0" placeholder="e.g. 90">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="sleep-disruptions">Noticed Disruptions (optional)</label>
+              <input type="text" id="sleep-disruptions" placeholder="e.g. Room too warm, noise, late screen, indigestion">
+            </div>
+
+            <div class="form-group full-width">
+              <label for="sleep-notes">Notes</label>
+              <textarea id="sleep-notes" placeholder="Dreams, feelings upon waking, bedding adjustments..."></textarea>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-sleep">Cancel</button>
+          <button type="submit" class="btn">Save Sleep Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOG DAY BEHAVIOR -->
+  <div id="modal-behavior" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">☀️ Log Daily Daytime Behavior</h3>
+        <button class="modal-close" data-close="modal-behavior">&times;</button>
+      </div>
+      <form id="form-behavior">
+        <div class="modal-body">
+          <div class="form-grid">
+            
+            <div class="form-group">
+              <label for="behavior-date">Date *</label>
+              <input type="date" id="behavior-date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="b-caffeine">Caffeine Intake (mg)</label>
+              <input type="number" id="b-caffeine" min="0" max="1500" value="150" placeholder="1 coffee ~ 100mg">
+            </div>
+
+            <div class="form-group">
+              <label for="b-caffeine-time">Last Caffeine Time</label>
+              <input type="time" id="b-caffeine-time" value="13:30">
+            </div>
+
+            <div class="form-group">
+              <label for="b-screen">Screen time within 1h bed (min)</label>
+              <input type="number" id="b-screen" min="0" max="120" value="20" placeholder="Minutes on phone/laptop">
+            </div>
+
+            <div class="form-group">
+              <label for="b-exercise-dur">Exercise Duration (min)</label>
+              <input type="number" id="b-exercise-dur" min="0" max="300" value="35">
+            </div>
+
+            <div class="form-group">
+              <label for="b-exercise-int">Exercise Intensity</label>
+              <select id="b-exercise-int">
+                <option value="none">None</option>
+                <option value="light">Light (Walking, gentle stretching)</option>
+                <option value="moderate" selected>Moderate (Jogging, weights, cycling)</option>
+                <option value="vigorous">Vigorous (HIIT, sprints, heavy lifting)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="b-sunlight">Outdoor Natural Sunlight (min)</label>
+              <input type="number" id="b-sunlight" min="0" max="480" value="25" placeholder="Natural morning/day light">
+            </div>
+
+            <div class="form-group">
+              <label for="b-water">Water Intake (ml)</label>
+              <input type="number" id="b-water" min="0" max="8000" step="100" value="2200" placeholder="e.g. 2000 ml">
+            </div>
+
+            <div class="form-group">
+              <label for="b-alcohol">Alcohol (Standard Drinks)</label>
+              <input type="number" id="b-alcohol" min="0" max="20" value="0">
+            </div>
+
+            <div class="form-group">
+              <label for="b-stress">Stress Level (1-5)</label>
+              <select id="b-stress">
+                <option value="1">1 — Very Calm & Relaxed</option>
+                <option value="2" selected>2 — Low Stress</option>
+                <option value="3">3 — Moderate</option>
+                <option value="4">4 — High</option>
+                <option value="5">5 — Extreme Pressure</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="b-mood">Daily Mood (1-5)</label>
+              <select id="b-mood">
+                <option value="5">5 — Joyful, Great</option>
+                <option value="4" selected>4 — Good</option>
+                <option value="3">3 — Okay</option>
+                <option value="2">2 — Irritable / Low</option>
+                <option value="1">1 — Very Down / Anxious</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="b-nap">Daytime Nap (min)</label>
+              <input type="number" id="b-nap" min="0" max="240" value="0">
+            </div>
+
+            <div class="form-group full-width">
+              <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer;">
+                <input type="checkbox" id="b-late-dinner" style="width:18px; height:18px;">
+                Ate heavy dinner or high sugar within 2 hours of bedtime
+              </label>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="b-notes">Day Notes</label>
+              <textarea id="b-notes" placeholder="Events, work deadlines, meals, overall lifestyle context..."></textarea>
+            </div>
+
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-behavior">Cancel</button>
+          <button type="submit" class="btn">Save Behavior Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD HABIT -->
+  <div id="modal-habit" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="modal-title">⭐ Add New Trackable Habit</h3>
+        <button class="modal-close" data-close="modal-habit">&times;</button>
+      </div>
+      <form id="form-habit">
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="habit-name">Habit Name *</label>
+              <input type="text" id="habit-name" required placeholder="e.g. 10m Evening Meditation">
+            </div>
+            <div class="form-group">
+              <label for="habit-icon">Icon Emoji</label>
+              <input type="text" id="habit-icon" value="🧘" maxlength="4">
+            </div>
+            <div class="form-group">
+              <label for="habit-category">Category</label>
+              <select id="habit-category">
+                <option value="evening_routine">Evening Wind-Down</option>
+                <option value="morning_routine">Morning Routine</option>
+                <option value="wellness">Wellness & Nutrition</option>
+                <option value="hygiene">Sleep Hygiene</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="habit-desc">Description / Purpose</label>
+              <input type="text" id="habit-desc" placeholder="Why this helps your circadian health">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close="modal-habit">Cancel</button>
+          <button type="submit" class="btn">Create Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="/tracker.js"></script>
+</body>
+</html>

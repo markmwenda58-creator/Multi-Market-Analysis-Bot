@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 5 Hospital Code Generator Bot</title>
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="stylesheet" href="/hospital-bot.css">
+</head>
+
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <a href="/hospital-bot.html" class="brand">
+      <div class="brand-icon">🤖</div>
+      <div>
+        <h1>Hospital Level 5 Website Bot</h1>
+        <p>Autonomous Tertiary Healthcare Web Codebase Generator</p>
+      </div>
+    </a>
+    <div class="top-actions">
+      <a href="/hospital.html" class="btn btn-secondary">🏥 Operations</a>
+      <button id="btn-export-all" class="btn btn-success">
+        📦 Download All Files
+      </button>
+      <a href="/tracker.html" class="btn btn-secondary">🌙 Sleep Tracker</a>
+      <a href="/cards.html" class="btn btn-secondary">♠️ Card Game</a>
+      <a href="/" class="btn btn-secondary">🏫 Finance Console</a>
+    </div>
+  </header>
+
+  <main class="workspace">
+
+    <!-- Left Configuration Panel -->
+    <aside class="config-panel">
+      <div class="panel-hd">
+        <h2>Hospital Specification</h2>
+        <p>Customise parameters to auto-generate the complete clinical website codebase.</p>
+      </div>
+
+      <div class="form-group">
+        <label for="cfg-name">Hospital Name *</label>
+        <input type="text" id="cfg-name" value="St. Jude Metropolitan Level 5 Teaching & Referral Hospital">
+      </div>
+
+      <div class="form-group">
+        <label for="cfg-tagline">Clinical Tagline</label>
+        <input type="text" id="cfg-tagline"
+          value="Tertiary Clinical Excellence, Trauma Resuscitation & Medical Research">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cfg-phone-em">Emergency Line *</label>
+          <input type="text" id="cfg-phone-em" value="+1 (800) 555-9999">
+        </div>
+        <div class="form-group">
+          <label for="cfg-phone-gen">General Enquiries</label>
+          <input type="text" id="cfg-phone-gen" value="+1 (800) 555-0123">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cfg-beds">Total Beds</label>
+          <input type="number" id="cfg-beds" value="850">
+        </div>
+        <div class="form-group">
+          <label for="cfg-icu">ICU/CCU Beds</label>
+          <input type="number" id="cfg-icu" value="75">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="cfg-or">Surgical Theatres</label>
+          <input type="number" id="cfg-or" value="20">
+        </div>
+        <div class="form-group">
+          <label for="cfg-trauma">Trauma Level</label>
+          <select id="cfg-trauma">
+            <option value="Level 1 Comprehensive Trauma Center" selected>Level 1 Trauma Center</option>
+            <option value="Regional Quaternary Referral Center">Quaternary Referral</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cfg-theme">Clinical Primary Theme Color</label>
+        <input type="color" id="cfg-theme" value="#0284c7" style="height:42px; padding:2px; cursor:pointer;">
+      </div>
+
+      <div class="form-group">
+        <label for="cfg-location">Campus Address</label>
+        <input type="text" id="cfg-location" value="800 Healthcare Boulevard, Metropolitan Medical District">
+      </div>
+
+      <button id="btn-generate" class="btn" style="width:100%; justify-content:center; padding:0.75rem;">
+        ⚡ Auto-Generate Hospital Code
+      </button>
+
+      <div style="font-size:0.75rem; color:var(--text-muted); line-height:1.5;">
+        <strong>Included Standards:</strong> JCI accreditation modules, Level 1 Trauma/Helipad dispatch,
+        Live ICU/Theatre bed boards, DICOM PACS preview, and HL7 FHIR R4 standard bundle schema.
+      </div>
+    </aside>
+
+    <!-- Right Display / Code Output Panel -->
+    <section class="display-panel">
+
+      <div class="display-header">
+        <div class="tab-nav">
+          <button class="view-tab active" data-view="preview">👁️ Live Interactive Preview</button>
+          <button class="view-tab" data-view="code">💻 Generated Source Code</button>
+        </div>
+        <div id="bundle-info" style="font-size:0.8rem; color:var(--text-muted);">
+          6 files ready
+        </div>
+      </div>
+
+      <div class="display-body">
+
+        <!-- Live Preview IFrame -->
+        <iframe id="preview-frame" title="Hospital Website Live Preview"></iframe>
+
+        <!-- Code Viewer -->
+        <div id="code-viewer-wrap" class="code-viewer hidden">
+          <div class="code-tabs" id="code-tabs-list">
+            <!-- Dynamically populated file tabs -->
+          </div>
+          <pre class="code-pre"><code id="code-content">// Generating code...</code></pre>
+          <div class="code-actions">
+            <button id="btn-copy-code" class="btn btn-secondary">📋 Copy File</button>
+            <button id="btn-download-file" class="btn">⤓ Download This File</button>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="/hospital-bot.js"></script>
+</body>
+
+</html>
