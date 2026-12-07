@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Rush GP — PC Racing</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-top-left">
+        <div id="lap">LAP <span id="lap-num">1</span>/3</div>
+        <div id="pos">P<span id="pos-num">6</span>/6</div>
+        <div id="times">
+          <div id="cur-lap">0:00.00</div>
+          <div id="last-lap" class="dim">LAST —</div>
+          <div id="best-lap" class="dim">BEST —</div>
+        </div>
+      </div>
+      <div id="hud-top-right">
+        <canvas id="minimap" width="220" height="150"></canvas>
+        <div id="msg"></div>
+      </div>
+      <div id="hud-bottom-right">
+        <div id="speed"><span id="speed-num">0</span><small>km/h</small></div>
+        <div id="gear">D</div>
+      </div>
+      <div id="countdown"></div>
+      <div id="toast"></div>
+    </div>
+
+    <!-- MENU -->
+    <div id="menu">
+      <div class="logo-sub">PC RACING · KEYBOARD EDITION</div>
+      <h1>NEON <span>RUSH</span> GP</h1>
+      <p class="tag">3 laps · 5 AI rivals · one winner</p>
+      <div class="menu-row">
+        <button id="btn-start" class="big">▶ &nbsp;START RACE</button>
+      </div>
+      <div class="menu-row opts">
+        <label>Laps
+          <select id="opt-laps">
+            <option>2</option>
+            <option selected>3</option>
+            <option>5</option>
+          </select>
+        </label>
+        <label>Rivals
+          <select id="opt-ai">
+            <option>3</option>
+            <option selected>5</option>
+            <option>7</option>
+          </select>
+        </label>
+        <label>Track
+          <select id="opt-track">
+            <option value="0">Sunset Circuit</option>
+            <option value="1">Neon Bay Loop</option>
+          </select>
+        </label>
+      </div>
+      <div class="controls">
+        <div><kbd>W</kbd><kbd>↑</kbd> accelerate</div>
+        <div><kbd>S</kbd><kbd>↓</kbd> brake / reverse</div>
+        <div><kbd>A</kbd><kbd>D</kbd> / <kbd>←</kbd><kbd>→</kbd> steer</div>
+        <div><kbd>SPACE</kbd> handbrake</div>
+        <div><kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> mute</div>
+      </div>
+      <p class="hint">Stay on the asphalt — grass slows you down. Draft the racing line through corners.</p>
+    </div>
+
+    <!-- PAUSE -->
+    <div id="pause" class="hidden panel">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="big">Resume</button>
+      <button id="btn-restart2" class="ghost">Restart race</button>
+      <button id="btn-quit2" class="ghost">Quit to menu</button>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" class="hidden panel">
+      <h2 id="res-title">🏁 RACE FINISHED</h2>
+      <div id="res-sub"></div>
+      <table id="res-table"></table>
+      <div class="row"><button id="btn-again" class="big">Race again</button>
+        <button id="btn-quit" class="ghost">Menu</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+
+</html>
